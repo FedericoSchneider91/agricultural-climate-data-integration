@@ -1,0 +1,31 @@
+# Python virtual environment
+.venv/
+
+# Python cache and build files
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Testing cache
+.pytest_cache/
+
+# Local data and generated databases
+data/raw/
+data/interim/
+data/database/
+
+# Secrets and environment variables
+.env
+.env.*
+
+# Temporary exploration
+notebooks/exploration/
+
+# Operating system files
+Thumbs.db
+.DS_Store

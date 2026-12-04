@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agricultural-climate-data-integration"
+version = "0.1.0"
+description = "Reproducible agricultural and climate data acquisition, cleaning, integration, and quality control."
+requires-python = ">=3.12"
+
+dependencies = [
+    "pandas",
+    "numpy",
+    "requests",
+]
+
+[project.optional-dependencies]
+dev = [
+    "jupyterlab",
+    "ipykernel",
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
