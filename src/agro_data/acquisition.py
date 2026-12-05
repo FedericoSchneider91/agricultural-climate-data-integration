@@ -71,3 +71,34 @@ def download_file(
         raise
 
     return destination
+
+
+def download_configured_source(
+    source_name: str,
+    project_root: Path,
+    overwrite: bool = False,
+) -> Path:
+    """Download a data source defined in the project configuration."""
+    import json
+
+    project_root = Path(project_root)
+
+    config_path = project_root / "config" / "sources.json"
+
+    with config_path.open("r", encoding="utf-8") as file:
+        sources = json.load(file)
+
+    if source_name not in sources:
+        raise KeyError(f"Unknown data source: {source_name}")
+
+    source = sources[source_name]
+
+    destination = project_root / source["destination"]
+
+    return download_file(
+        url=source["url"],
+        destination=destination,
+        overwrite=overwrite,
+    )
+
+
