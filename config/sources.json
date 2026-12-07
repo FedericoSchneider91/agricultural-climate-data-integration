@@ -9,5 +9,34 @@
         "format": "csv",
         "license": "CC BY 4.0",
         "release": "2026-03"
+    },
+    "georef_departments": {
+        "name": "Georef - Departamentos",
+        "publisher": "Government of Argentina",
+        "description": "Official department identifiers, names and geographic centroids for Buenos Aires Province.",
+        "source_page": "https://www.argentina.gob.ar/georef",
+        "url": "https://apis.datos.gob.ar/georef/api/v2.0/departamentos?provincia=06&max=200",
+        "destination": "data/raw/georef_departments_buenos_aires.json",
+        "format": "json",
+        "license": null,
+        "release": null
+    },
+    "nasa_power_rainfall": {
+        "name": "NASA POWER Daily Precipitation",
+        "publisher": "NASA",
+        "description": "Daily corrected precipitation estimates for geographic locations in Buenos Aires Province.",
+        "source_page": "https://power.larc.nasa.gov/",
+        "documentation": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+        "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+        "destination_dir": "data/raw/nasa_power",
+        "format": "json",
+        "parameters": "PRECTOTCORR",
+        "community": "AG",
+        "time_standard": "LST",
+        "start_date": "1981-01-01",
+        "end_date": "2020-12-31",
+        "unit": "mm/day",
+        "license": null,
+        "release": null
     }
 }

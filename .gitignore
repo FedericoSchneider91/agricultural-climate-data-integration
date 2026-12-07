@@ -18,6 +18,10 @@ dist/
 data/raw/
 data/interim/
 data/database/
+data/processed/
+
+# Temporary download and database files
+*.part
 
 # Secrets and environment variables
 .env
