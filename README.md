@@ -166,6 +166,7 @@ agricultural-climate-data-integration/
 │   └── Automated test modules
 │
 ├── .gitignore
+├── DATA_ARCHIVE.md
 ├── pyproject.toml
 └── README.md
 ```
@@ -419,7 +420,7 @@ The SQLite database contains six tables.
 
 ```mermaid
 erDiagram
-    ORA_REGIONS ||--o{ MUNICIPALITIES : assigns
+    ORA_REGIONS |o--o{ MUNICIPALITIES : assigns
     MUNICIPALITIES ||--o{ AGRICULTURAL_DATA : contains
     MUNICIPALITIES ||--o{ DAILY_RAINFALL : contains
     ORA_REGIONS ||--o{ HISTORICAL_CALENDARS : defines
