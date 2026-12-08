@@ -241,6 +241,15 @@ python -m agro_data.cli --help
 
 ## Data Acquisition
 
+The source datasets can be obtained using either of the following methods.
+
+- **Option A — Direct Source Acquisition:** Retrieve data from the original providers.
+- **Option B — Archived Source Data:** Use the preserved source snapshots associated with the validated project release.
+
+Both methods use the same processing and validation pipeline.
+
+### Option A — Direct Source Acquisition
+
 The agricultural and geographic source files must be available locally before executing the complete integration pipeline.
 
 The following Python commands download both files using the configured source URLs.
@@ -283,6 +292,56 @@ exit()
 ```
 
 NASA POWER rainfall acquisition is handled by the command-line pipeline when rainfall processing is enabled.
+
+Direct acquisition depends on external service availability. Source revisions and API updates may also affect reproduced results.
+
+### Option B — Archived Source Data
+
+A versioned raw data archive has been prepared to support reproducibility independently of the availability of the original data providers.
+
+The archive contains:
+
+- 1 original agricultural CSV file.
+- 1 original geographic JSON file.
+- 102 original NASA POWER JSON response files.
+
+The archive preserves the source datasets used to generate the validated project database.
+
+| Release asset | Description |
+|---|---|
+| `agricultural_climate_raw_data_v1.0.zip` | Original source data archive |
+| `agricultural_climate_raw_data_v1.0.sha256` | SHA-256 archive checksum |
+
+Once the release assets are published, download both files from the repository's GitHub Releases section.
+
+Verify the archive checksum before extraction.
+
+Extract the archive into the repository's `data/` directory, preserving the following structure:
+
+```text
+data/
+└── raw/
+    ├── estimaciones-agricolas-2026-03.csv
+    ├── georef_departments_buenos_aires.json
+    └── nasa_power/
+        └── 102 original JSON response files
+```
+
+After extraction, proceed directly to the complete pipeline execution.
+
+Do not enable `--overwrite-rainfall` when reproducing the archived source snapshot.
+
+For archive metadata, validation results, source attribution, and reproducibility limitations, see [DATA_ARCHIVE.md](DATA_ARCHIVE.md).
+
+### External Service Availability
+
+During clean-environment reproducibility testing on December 7 and 8, 2026, the Georef API returned HTTP 521 errors.
+
+The previously acquired geographic source file was used to continue the reproducibility assessment.
+
+The processing workflow successfully regenerated the database, and content comparisons passed for all six database tables.
+
+Complete fresh acquisition from all external services could not be demonstrated during the outage.
 
 ## Execute the Complete Pipeline
 
@@ -477,7 +536,7 @@ To reproduce the workflow:
 1. Obtain the repository.
 2. Create and activate a Python virtual environment.
 3. Install the package and development dependencies.
-4. Acquire the agricultural and geographic source files.
+4. Obtain the source datasets through direct acquisition or the versioned raw data archive.
 5. Execute the complete command-line pipeline.
 6. Run the automated test suite.
 7. Inspect the generated database using the SQL quality-control queries.
@@ -510,9 +569,11 @@ The resulting database supports subsequent exploratory analysis and statistical 
 
 Agricultural data are provided by MAGyP under the CC BY 4.0 license.
 
-Geographic reference information is provided by Georef Argentina.
+Geographic reference information is provided by Georef Argentina under the CC BY 4.0 license.
 
-Daily precipitation estimates are provided by NASA POWER.
+Daily precipitation estimates are provided by NASA POWER, using MERRA-2 data.
+
+Detailed source attribution, archive metadata, and redistribution considerations are documented in [DATA_ARCHIVE.md](DATA_ARCHIVE.md).
 
 Regional agricultural reference information is based on ORA materials and documented project-specific reference datasets.
 

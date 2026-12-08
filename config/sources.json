@@ -8,6 +8,9 @@
         "destination": "data/raw/estimaciones-agricolas-2026-03.csv",
         "format": "csv",
         "license": "CC BY 4.0",
+        "acquisition_date": "2026-12-04",
+        "acquisition_date_basis": "Local file timestamps",
+        "archived_files": 1,
         "release": "2026-03"
     },
     "georef_departments": {
@@ -18,7 +21,12 @@
         "url": "https://apis.datos.gob.ar/georef/api/v2.0/departamentos?provincia=06&max=200",
         "destination": "data/raw/georef_departments_buenos_aires.json",
         "format": "json",
-        "license": null,
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "terms_of_use": "https://www.argentina.gob.ar/georef/condiciones-de-uso-y-licencia",
+        "acquisition_date": "2026-12-04",
+        "acquisition_date_basis": "Local file timestamps",
+        "archived_files": 1,
         "release": null
     },
     "nasa_power_rainfall": {
@@ -37,6 +45,15 @@
         "end_date": "2020-12-31",
         "unit": "mm/day",
         "license": null,
+        "data_usage_policy": "NASA POWER data referencing and redistribution guidelines",
+        "data_usage_policy_url": "https://power.larc.nasa.gov/docs/referencing/",
+        "redistribution_notification_required": "Requested by NASA POWER",
+        "api_version": "v2.10.5",
+        "underlying_data_source": "MERRA2",
+        "fill_value": -999.0,
+        "acquisition_date": "2026-12-06",
+        "acquisition_date_basis": "Local file timestamps",
+        "archived_files": 102,
         "release": null
     }
 }
