@@ -336,13 +336,25 @@ For archive metadata, validation results, source attribution, and reproducibilit
 
 ### External Service Availability
 
+Direct source acquisition depends on the availability of external data providers.
+
 During clean-environment reproducibility testing on December 7 and 8, 2026, the Georef API returned HTTP 521 errors.
 
-The previously acquired geographic source file was used to continue the reproducibility assessment.
+On December 11, 2026, the configured Georef API endpoint was successfully validated.
 
-The processing workflow successfully regenerated the database, and content comparisons passed for all six database tables.
+The validation confirmed:
 
-Complete fresh acquisition from all external services could not be demonstrated during the outage.
+- Successful HTTP 200 response.
+- Complete coverage of all 135 Buenos Aires municipalities.
+- Identical administrative identifiers and municipality names.
+- Identical latitude and longitude coordinates.
+- Byte-for-byte equivalence with the archived geographic source file.
+
+The versioned raw data archive is retained to support exact source reproduction independently of external service availability and potential future source revisions.
+
+Database reproducibility has been verified through content comparisons across all six relational tables using retained source datasets.
+
+Complete fresh acquisition from all external providers has not yet been independently verified in a single end-to-end execution.
 
 ## Execute the Complete Pipeline
 

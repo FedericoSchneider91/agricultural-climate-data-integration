@@ -47,7 +47,25 @@ During clean-environment reproducibility testing on December 7 and 8, 2026, the 
 
 The previously acquired geographic source file was used to continue the reproducibility assessment without modifying the underlying data or processing logic.
 
-This incident demonstrates the importance of preserving validated source snapshots independently of external service availability.
+On December 11, 2026, the configured Georef API endpoint was successfully validated.
+
+| Validation | Result |
+|---|---|
+| HTTP response | 200 OK |
+| Municipalities returned | 135 |
+| Matching administrative identifiers | 135 |
+| Municipality name differences | 0 |
+| Centroid coordinate differences | 0 |
+| Raw JSON byte-for-byte equivalence | PASSED |
+| Original source preservation | PASSED |
+
+The live API response was identical to the retained geographic source file.
+
+Reference SHA-256 checksum:
+
+`639bb9a61fcedc15daa406133a7f1b4f02adadaa57c18112df774295f10ea55f`
+
+The archive remains necessary to support exact source reproduction independently of external service availability and future source revisions.
 
 ## Archive Validation
 
@@ -78,7 +96,11 @@ A separate repository clone and newly created Python virtual environment were us
 | Foreign key violations | 0 |
 | Jupyter notebook execution | PASSED |
 
-The processing workflow was successfully reproduced using locally available source files. Complete fresh acquisition from all external services could not be demonstrated during the Georef outage.
+The processing workflow was successfully reproduced using locally available source files.
+
+Fresh acquisition of the geographic reference dataset was subsequently validated on December 11, 2026, confirming exact equivalence with the retained source.
+
+Complete fresh acquisition from all external providers in a single end-to-end execution remains unverified.
 
 ## Archive-Based Reproducibility Validation
 
@@ -110,8 +132,10 @@ These results demonstrate archive-based database
 reproducibility independently of fresh external data
 acquisition.
 
-Complete fresh acquisition from all external providers
-remains unverified due to the Georef API outage.
+Fresh geographic data acquisition has been independently
+validated. Complete fresh acquisition from all external
+providers in a single end-to-end execution remains
+unverified.
 
 ## Data Attribution
 
